@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StaTrack — Player Performance Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <div class="logo" onclick="goHome()">Sta<span>Track</span></div>
+  <div class="nav-right" id="nav-right">
+    <button class="nav-btn" onclick="openAuth('login')">Log in</button>
+    <button class="nav-btn primary" onclick="openAuth('signup')">Sign up free</button>
+  </div>
+</nav>
+
+<div class="modal-overlay" id="auth-modal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuth()">&#10005;</button>
+    <div class="modal-title" id="auth-title">Welcome back</div>
+    <div class="modal-sub" id="auth-sub">Sign in to your StaTrack account</div>
+    <div class="auth-error" id="auth-error"></div>
+    <div id="signup-name-field" style="display:none">
+      <div class="auth-field"><label>Full name</label><input type="text" id="inp-name" placeholder="Your name"></div>
+    </div>
+    <div class="auth-field"><label>Email address</label><input type="email" id="inp-email" placeholder="you@example.com" onkeydown="if(event.key==='Enter')submitAuth()"></div>
+    <div class="auth-field"><label>Password</label><input type="password" id="inp-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')submitAuth()"></div>
+    <div id="confirm-field" style="display:none">
+      <div class="auth-field"><label>Confirm password</label><input type="password" id="inp-confirm" placeholder="••••••••" onkeydown="if(event.key==='Enter')submitAuth()"></div>
+    </div>
+    <button class="auth-submit" id="auth-submit-btn" onclick="submitAuth()">Sign in</button>
+    <div class="auth-switch" id="auth-switch">Don't have an account? <a onclick="toggleAuthMode()">Sign up free</a></div>
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-badge"><span class="dot"></span>&nbsp;Math-powered &middot; No black-box AI</div>
+    <h1>Know your players.<br><span class="accent">Win with data.</span></h1>
+    <p class="hero-sub">StaTrack applies real statistical science &mdash; regression, probability distributions, and linear programming &mdash; to optimize any sports team. Transparent models. Explainable decisions.</p>
+    <div class="hero-btns">
+      <button class="btn-big green" onclick="openAuth('signup')">Get started free</button>
+      <button class="btn-big outline" onclick="scrollToFeatures()">See how it works</button>
+    </div>
+  </div>
+
+  <div class="features" id="features-section">
+    <div class="sec-tag">Core engine</div>
+    <div class="sec-title">Three pillars of player intelligence</div>
+    <div class="sec-sub">Every insight in StaTrack is backed by a specific statistical method.</div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon">&#963;</div>
+        <div class="feat-title">Descriptive Statistics</div>
+        <div class="feat-desc">Mean, median, variance, standard deviation. See how each player compares to the team average and identify who is in the elite performance tier.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">r&#178;</div>
+        <div class="feat-title">Regression &amp; Prediction</div>
+        <div class="feat-desc">Pearson correlation and linear regression between any two metrics. Predict future performance and understand which variables drive outcomes.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">LP</div>
+        <div class="feat-title">Linear Programming</div>
+        <div class="feat-desc">Maximize team performance score subject to role and composition constraints. The optimal playing squad, mathematically proven.</div>
+      </div>
+    </div>
+    <div style="margin-top:48px">
+      <div class="sec-tag">Multi-sport</div>
+      <div class="sec-title" style="margin-bottom:8px">Works for every sport</div>
+      <div class="sec-sub">Switch sports in one click. The engine adapts to sport-specific metrics automatically.</div>
+      <div class="sports-row">
+        <span class="sport-pill">Cricket</span><span class="sport-pill">Football</span><span class="sport-pill">Basketball</span>
+        <span class="sport-pill">Athletics</span><span class="sport-pill">Volleyball</span><span class="sport-pill">Kabaddi</span>
+      </div>
+    </div>
+    <div style="margin-top:48px">
+      <div class="sec-tag">How it works</div>
+      <div class="sec-title" style="margin-bottom:24px">Three steps to optimal performance</div>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num" style="color:var(--accent)">01</div><div class="step-title">Add your players</div><div class="step-desc">Enter player stats manually or load a sample squad instantly. Supports 6 sports with sport-specific metrics.</div></div>
+        <div class="step-card"><div class="step-num" style="color:var(--accent2)">02</div><div class="step-title">Run the analysis</div><div class="step-desc">StaTrack computes descriptive stats, fits a Normal distribution, runs Pearson regression, and displays all formulas.</div></div>
+        <div class="step-card"><div class="step-num" style="color:var(--accent3)">03</div><div class="step-title">Export the report</div><div class="step-desc">Download a full written performance report with stats, regression equation, and LP optimal team selection.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-section">
+    <h2>Ready to build your winning team?</h2>
+    <p>Free to use. No credit card required. Works for any sport.</p>
+    <button class="btn-big green" onclick="openAuth('signup')">Launch StaTrack free</button>
+  </div>
+</div>
+
+<!-- APP PAGE -->
+<div id="page-app" class="page">
+  <div class="app-wrap">
+    <div class="app-header">
+      <div><div class="app-title">Team Analysis</div><div class="app-sub" id="app-sub-label">Cricket &middot; 0 players loaded</div></div>
+      <select class="sport-select" id="sport-select" onchange="changeSport()">
+        <option value="cricket">Cricket</option><option value="football">Football</option>
+        <option value="basketball">Basketball</option><option value="athletics">Athletics</option>
+        <option value="volleyball">Volleyball</option><option value="kabaddi">Kabaddi</option>
+      </select>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-item active" onclick="switchTab('players',this)">Players</button>
+      <button class="tab-item" onclick="switchTab('stats',this)">Statistics</button>
+      <button class="tab-item" onclick="switchTab('analysis',this)">Analysis</button>
+      <button class="tab-item" onclick="switchTab('team',this)">Optimal Team</button>
+      <button class="tab-item" onclick="switchTab('report',this)">Report</button>
+    </div>
+    <div id="tab-players" class="tab-panel active">
+      <div class="input-card">
+        <div style="font-size:13px;font-weight:500;margin-bottom:14px">Add player</div>
+        <div class="input-grid" id="input-fields"></div>
+        <div class="btn-row">
+          <button class="action-btn green" onclick="addPlayer()">+ Add player</button>
+          <button class="action-btn ghost" onclick="loadSample()">Load sample squad</button>
+          <button class="action-btn red" onclick="clearAll()">Clear all</button>
+        </div>
+      </div>
+      <div id="empty-state" class="empty"><div class="empty-icon">[ ]</div><div class="empty-text">No players yet. Add players above or load a sample squad.</div></div>
+      <div id="table-wrap" style="display:none"><div class="tbl-outer"><table class="data-table"><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div></div>
+    </div>
+    <div id="tab-stats" class="tab-panel"><div id="stats-content"><div class="empty"><div class="empty-icon">~</div><div class="empty-text">Add at least 3 players to see statistics.</div></div></div></div>
+    <div id="tab-analysis" class="tab-panel"><div id="analysis-content"><div class="empty"><div class="empty-icon">f(x)</div><div class="empty-text">Add at least 4 players to run regression analysis.</div></div></div></div>
+    <div id="tab-team" class="tab-panel"><div id="team-content"><div class="empty"><div class="empty-icon">XI</div><div class="empty-text">Add at least 6 players to run LP optimization.</div></div></div></div>
+    <div id="tab-report" class="tab-panel"><div id="report-content"><div class="empty"><div class="empty-icon">##</div><div class="empty-text">Add players first to generate your report.</div></div></div></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
